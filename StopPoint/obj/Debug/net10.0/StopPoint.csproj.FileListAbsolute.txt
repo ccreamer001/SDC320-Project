@@ -1,0 +1,14 @@
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.AssemblyInfoInputs.cache
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.AssemblyInfo.cs
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.csproj.CoreCompileInputs.cache
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\bin\Debug\net10.0\StopPoint.exe
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\bin\Debug\net10.0\StopPoint.deps.json
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\bin\Debug\net10.0\StopPoint.runtimeconfig.json
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\bin\Debug\net10.0\StopPoint.dll
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\bin\Debug\net10.0\StopPoint.pdb
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.dll
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\refint\StopPoint.dll
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.pdb
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\StopPoint.genruntimeconfig.cache
+C:\Users\chris\OneDrive\Documents\ECPI\SDC320\StopPoint\obj\Debug\net10.0\ref\StopPoint.dll
