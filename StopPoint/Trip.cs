@@ -44,9 +44,6 @@ namespace StopPoint
             return AssignedVehicle.CalculateFuelNeeded(GetTotalDistance());
         }
 
-        /// <summary>
-        /// Checks all route segments against the assigned vehicle's height clearance.
-        /// </summary>
         public List<string> CheckRouteClearances()
         {
             var alerts = new List<string>();

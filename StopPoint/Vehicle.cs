@@ -7,7 +7,6 @@ namespace StopPoint
     /// </summary>
     public abstract class Vehicle : IRouteCalculable
     {
-        // Encapsulated properties with controlled setters
         public int VehicleId { get; set; }
         public string Name { get; set; }
         public double HeightFeet { get; set; }
@@ -26,25 +25,16 @@ namespace StopPoint
             BaseMpg = baseMpg;
         }
 
-        /// <summary>
-        /// Calculates gallons of fuel required for a given segment or trip distance.
-        /// </summary>
         public virtual double CalculateFuelNeeded(double distanceMiles)
         {
             return Math.Round(distanceMiles / BaseMpg, 2);
         }
 
-        /// <summary>
-        /// Validates whether the vehicle safely clears a bridge or canopy height.
-        /// </summary>
         public virtual bool ValidateClearance(double maxClearanceFeet)
         {
             return HeightFeet < maxClearanceFeet;
         }
 
-        /// <summary>
-        /// Forces derived vehicle classes to implement specialized summary formatting.
-        /// </summary>
         public abstract string GetSummary();
 
         public override string ToString()

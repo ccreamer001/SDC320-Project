@@ -4,19 +4,16 @@ using System.Collections.Generic;
 namespace StopPoint
 {
     /// <summary>
-    /// Console UI entry point demonstrating OOP classes, polymorphism, composition, and interactive menu flow.
-    /// (SQLite persistence will be integrated in Week 4).
+    /// Console UI entry point wired to SQLite persistence via DatabaseHelper.
     /// </summary>
     internal class Program
     {
-        private static readonly List<Vehicle> _vehicles = new List<Vehicle>();
-        private static readonly List<Trip> _trips = new List<Trip>();
-        private static int _nextTripId = 1;
-        private static int _nextWaypointId = 1;
+        private static readonly DatabaseHelper _db = new DatabaseHelper("stoppoint.db");
 
         private static void Main(string[] args)
         {
-            SeedSampleData();
+            _db.InitializeDatabase();
+            SeedInitialDatabaseIfEmpty();
 
             bool running = true;
             while (running)
@@ -55,22 +52,23 @@ namespace StopPoint
             }
         }
 
-        private static void SeedSampleData()
+        private static void SeedInitialDatabaseIfEmpty()
         {
-            // Polymorphic collection of Vehicle subclasses
-            var towRig = new TowRig(1, "Dodge Ram 1500 + 26ft Travel Trailer", 11.2, 26.0, 11.5, 11500, 26.0);
-            var motorhome = new Motorhome(2, "Winnebago Vista 31B", 12.4, 80.0, 8.2, "Class A", true);
+            if (_db.GetAllVehicles().Count > 0) return;
 
-            _vehicles.Add(towRig);
-            _vehicles.Add(motorhome);
+            var towRig = new TowRig(0, "Dodge Ram 1500 + 26ft Travel Trailer", 11.2, 26.0, 11.5, 11500, 26.0);
+            var motorhome = new Motorhome(0, "Winnebago Vista 31B", 12.4, 80.0, 8.2, "Class A", true);
 
-            var sampleTrip = new Trip(_nextTripId++, "Outer Banks Coastal Run", towRig);
-            sampleTrip.AddWaypoint(new Waypoint(_nextWaypointId++, sampleTrip.TripId, "Spartanburg, SC (Departure)", "RestArea", 0.0, 14.5));
-            sampleTrip.AddWaypoint(new Waypoint(_nextWaypointId++, sampleTrip.TripId, "Raleigh Travel Center", "Fuel", 215.0, 14.0));
-            sampleTrip.AddWaypoint(new Waypoint(_nextWaypointId++, sampleTrip.TripId, "Bodie Island Lighthouse Overlook", "Overlook", 185.5, 11.0)); // Triggers clearance alert!
-            sampleTrip.AddWaypoint(new Waypoint(_nextWaypointId++, sampleTrip.TripId, "Southern Shores Campground", "Campsite", 18.0, 13.5));
+            _db.CreateVehicle(towRig);
+            _db.CreateVehicle(motorhome);
 
-            _trips.Add(sampleTrip);
+            var sampleTrip = new Trip(0, "Outer Banks Coastal Run", towRig);
+            _db.CreateTrip(sampleTrip);
+
+            _db.AddWaypointToTrip(new Waypoint(0, sampleTrip.TripId, "Spartanburg, SC (Departure)", "RestArea", 0.0, 14.5));
+            _db.AddWaypointToTrip(new Waypoint(0, sampleTrip.TripId, "Raleigh Travel Center", "Fuel", 215.0, 14.0));
+            _db.AddWaypointToTrip(new Waypoint(0, sampleTrip.TripId, "Bodie Island Lighthouse Overlook", "Overlook", 185.5, 11.0));
+            _db.AddWaypointToTrip(new Waypoint(0, sampleTrip.TripId, "Southern Shores Campground", "Campsite", 18.0, 13.5));
         }
 
         private static void DisplayMainMenu()
@@ -78,12 +76,12 @@ namespace StopPoint
             Console.WriteLine("\n==========================================");
             Console.WriteLine("       STOPPOINT RV TRIP PLANNER          ");
             Console.WriteLine("==========================================");
-            Console.WriteLine("1. View Saved Vehicles (Polymorphism Demo)");
-            Console.WriteLine("2. View All Trips & Clearance Checks");
-            Console.WriteLine("3. Create New Trip");
-            Console.WriteLine("4. Add Waypoint to Existing Trip");
-            Console.WriteLine("5. Update Waypoint Clearance/Distance");
-            Console.WriteLine("6. Delete Trip");
+            Console.WriteLine("1. View Saved Vehicles (SQLite READ)");
+            Console.WriteLine("2. View All Trips & Clearance Checks (SQLite READ)");
+            Console.WriteLine("3. Create New Trip (SQLite CREATE)");
+            Console.WriteLine("4. Add Waypoint to Existing Trip (SQLite CREATE)");
+            Console.WriteLine("5. Update Waypoint Clearance (SQLite UPDATE)");
+            Console.WriteLine("6. Delete Trip (SQLite DELETE)");
             Console.WriteLine("0. Exit");
             Console.Write("Select an option: ");
         }
@@ -91,9 +89,8 @@ namespace StopPoint
         private static void HandleViewVehicles()
         {
             Console.WriteLine("\n--- Saved Vehicles ---");
-            foreach (Vehicle v in _vehicles)
+            foreach (Vehicle v in _db.GetAllVehicles())
             {
-                // Demonstrates polymorphism via overridden ToString() and GetSummary()
                 Console.WriteLine(v.ToString());
             }
         }
@@ -101,13 +98,14 @@ namespace StopPoint
         private static void HandleViewTrips()
         {
             Console.WriteLine("\n--- Planned Trips ---");
-            if (_trips.Count == 0)
+            List<Trip> trips = _db.GetAllTrips();
+            if (trips.Count == 0)
             {
-                Console.WriteLine("No trips found.");
+                Console.WriteLine("No trips found in SQLite database.");
                 return;
             }
 
-            foreach (Trip trip in _trips)
+            foreach (Trip trip in trips)
             {
                 Console.WriteLine($"\n{trip}");
                 foreach (Waypoint wp in trip.Waypoints)
@@ -115,17 +113,9 @@ namespace StopPoint
                     Console.WriteLine($"   -> {wp}");
                 }
 
-                var alerts = trip.CheckRouteClearances();
-                if (alerts.Count > 0)
+                foreach (string alert in trip.CheckRouteClearances())
                 {
-                    foreach (string alert in alerts)
-                    {
-                        Console.WriteLine($"   [!] {alert}");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("   [OK] All route clearances verified safe.");
+                    Console.WriteLine($"   [!] {alert}");
                 }
             }
         }
@@ -137,22 +127,18 @@ namespace StopPoint
 
             HandleViewVehicles();
             Console.Write("Enter Vehicle ID to assign: ");
-            if (!int.TryParse(Console.ReadLine(), out int vId))
-            {
-                Console.WriteLine("Invalid Vehicle ID.");
-                return;
-            }
+            if (!int.TryParse(Console.ReadLine(), out int vId)) return;
 
-            Vehicle? selected = _vehicles.Find(v => v.VehicleId == vId);
+            Vehicle? selected = _db.GetAllVehicles().Find(v => v.VehicleId == vId);
             if (selected == null)
             {
                 Console.WriteLine("Vehicle not found.");
                 return;
             }
 
-            var newTrip = new Trip(_nextTripId++, name, selected);
-            _trips.Add(newTrip);
-            Console.WriteLine($"Created: {newTrip}");
+            var newTrip = new Trip(0, name, selected);
+            _db.CreateTrip(newTrip);
+            Console.WriteLine($"[SQLite INSERT] Created: {newTrip}");
         }
 
         private static void HandleAddWaypoint()
@@ -161,7 +147,7 @@ namespace StopPoint
             Console.Write("\nEnter Trip ID to add a waypoint to: ");
             if (!int.TryParse(Console.ReadLine(), out int tId)) return;
 
-            Trip? trip = _trips.Find(t => t.TripId == tId);
+            Trip? trip = _db.GetAllTrips().Find(t => t.TripId == tId);
             if (trip == null)
             {
                 Console.WriteLine("Trip not found.");
@@ -180,9 +166,9 @@ namespace StopPoint
             Console.Write("Minimum bridge/canopy clearance (feet): ");
             double.TryParse(Console.ReadLine(), out double clearance);
 
-            var wp = new Waypoint(_nextWaypointId++, trip.TripId, loc, type, dist, clearance);
-            trip.AddWaypoint(wp);
-            Console.WriteLine($"Added waypoint: {wp}");
+            var wp = new Waypoint(0, trip.TripId, loc, type, dist, clearance);
+            _db.AddWaypointToTrip(wp);
+            Console.WriteLine($"[SQLite INSERT] Added: {wp}");
         }
 
         private static void HandleUpdateWaypoint()
@@ -191,7 +177,7 @@ namespace StopPoint
             Console.Write("\nEnter Trip ID: ");
             if (!int.TryParse(Console.ReadLine(), out int tId)) return;
 
-            Trip? trip = _trips.Find(t => t.TripId == tId);
+            Trip? trip = _db.GetAllTrips().Find(t => t.TripId == tId);
             if (trip == null) return;
 
             Console.Write("Enter Waypoint ID to update: ");
@@ -208,7 +194,8 @@ namespace StopPoint
             if (double.TryParse(Console.ReadLine(), out double newClearance))
             {
                 wp.MaxClearanceFeet = newClearance;
-                Console.WriteLine($"Updated: {wp}");
+                bool updated = _db.UpdateWaypoint(wp);
+                Console.WriteLine(updated ? $"[SQLite UPDATE] {wp}" : "Update failed.");
             }
         }
 
@@ -218,8 +205,8 @@ namespace StopPoint
             Console.Write("\nEnter Trip ID to delete: ");
             if (!int.TryParse(Console.ReadLine(), out int tId)) return;
 
-            int removed = _trips.RemoveAll(t => t.TripId == tId);
-            Console.WriteLine(removed > 0 ? "Trip deleted successfully." : "Trip ID not found.");
+            bool deleted = _db.DeleteTrip(tId);
+            Console.WriteLine(deleted ? "[SQLite DELETE] Trip and associated waypoints removed." : "Trip ID not found.");
         }
     }
 }
