@@ -52,7 +52,7 @@ StopPoint is an object-oriented C# console application designed to help RV trave
 StopPoint solves a practical routing problem for RV and tow-rig travel by combining route distance and fuel estimation with height-clearance checks and persistent SQLite storage in a clean C# console app. Structuring the domain around `IRouteCalculable`, `Vehicle`, `Motorhome`, `TowRig`, `Waypoint`, and `Trip` kept business logic modular while `DatabaseHelper` isolated SQLite queries and foreign-key cascades. Moving from in-memory console testing to SQLite persistence reinforced clean separation of concerns, parameterized SQL safety, and clear technical communication through code comments, documentation, and a 5-minute walkthrough.
 
 ## Link to Project
-[StopPoint Repository](https://github.com/ccreamer001/StopPoint)# Project Name: StopPoint
+[StopPoint Repository]((https://github.com/ccreamer001/SDC320-Project)# Project Name: StopPoint
 
 ## Project Description
 StopPoint is an object-oriented C# console application designed to help RV travelers and tow-rig drivers plan trips, calculate fuel estimates, validate bridge and canopy height clearances, and manage itineraries locally using SQLite (`stoppoint.db`). Users interact through a terminal menu to create trips, add and update waypoints, inspect clearance warnings, and delete trips with cascading waypoint cleanup.
