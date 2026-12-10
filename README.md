@@ -5,7 +5,7 @@
 StopPoint is an object-oriented C# console application designed to help RV travelers and tow-rig drivers plan trips, calculate fuel estimates, validate bridge and canopy height clearances, and manage itineraries locally using SQLite (`stoppoint.db`). Users interact through a terminal menu to create trips, add and update waypoints, inspect clearance warnings, and delete trips with cascading waypoint cleanup.
 
 ## Walkthrough Video
-- **Demo & Code Walkthrough (~5 min):** [Watch StopPoint Walkthrough on YouTube](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+- **Demo & Code Walkthrough (~5 min):** [Watch StopPoint Walkthrough on YouTube]((https://youtu.be/Z9MpZuwb6PU))
 
 ## Requirements Mapping (Design -> Implementation)
 - **Terminal I/O (`SDC320.P.03`):** Interactive console menus, prompts, tabular/formatted trip and waypoint displays, clearance alerts, and CRUD confirmation messages in `Program.cs`.
@@ -58,7 +58,7 @@ StopPoint solves a practical routing problem for RV and tow-rig travel by combin
 StopPoint is an object-oriented C# console application designed to help RV travelers and tow-rig drivers plan trips, calculate fuel estimates, validate bridge and canopy height clearances, and manage itineraries locally using SQLite (`stoppoint.db`). Users interact through a terminal menu to create trips, add and update waypoints, inspect clearance warnings, and delete trips with cascading waypoint cleanup.
 
 ## Walkthrough Video
-- **Demo & Code Walkthrough (~5 min):** [Watch StopPoint Walkthrough on YouTube](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
+- **Demo & Code Walkthrough (~5 min):** [Watch StopPoint Walkthrough on YouTube]((https://youtu.be/Z9MpZuwb6PU)
 
 ## Requirements Mapping (Design -> Implementation)
 - **Terminal I/O (`SDC320.P.03`):** Interactive console menus, prompts, tabular/formatted trip and waypoint displays, clearance alerts, and CRUD confirmation messages in `Program.cs`.
